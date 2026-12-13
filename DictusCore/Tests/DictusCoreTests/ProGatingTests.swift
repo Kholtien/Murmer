@@ -244,13 +244,13 @@ final class ProGatingTests: XCTestCase {
         let event = LogEvent.subscriptionError(
             action: "purchase",
             error: "Cannot process the request",
-            product: "solutions.pivi.dictus.pro.monthly",
+            product: "au.milliard.murmer.pro.monthly",
             domain: "SKErrorDomain",
             code: 0
         )
         XCTAssertEqual(
             event.message,
-            "action=purchase product=solutions.pivi.dictus.pro.monthly"
+            "action=purchase product=au.milliard.murmer.pro.monthly"
                 + " error=Cannot process the request domain=SKErrorDomain code=0"
         )
     }

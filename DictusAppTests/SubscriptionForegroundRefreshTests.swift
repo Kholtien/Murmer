@@ -21,7 +21,7 @@ import DictusCore
 /// `ownership` and `isPaid` checks do.
 @MainActor
 final class SubscriptionForegroundRefreshTests: XCTestCase {
-    private static let lifetimeID = "solutions.pivi.dictus.pro.lifetime2"
+    private static let lifetimeID = "au.milliard.murmer.pro.lifetime2"
 
     private var session: SKTestSession?
 

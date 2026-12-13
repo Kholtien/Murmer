@@ -12,7 +12,7 @@ import XCTest
 
 final class ModelLoadStateTests: XCTestCase {
 
-    private let suiteName = "solutions.pivi.dictus.tests.modelLoadState"
+    private let suiteName = "au.milliard.murmer.tests.modelLoadState"
     private var defaults: UserDefaults!
 
     override func setUp() {

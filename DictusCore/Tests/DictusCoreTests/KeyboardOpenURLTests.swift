@@ -18,13 +18,13 @@ final class KeyboardOpenURLTests: XCTestCase {
 
     func testTheProIntentIsTheOneThePaywallRoutesOn() throws {
         let url = try XCTUnwrap(KeyboardOpenURL.url(intent: .pro))
-        XCTAssertEqual(url.absoluteString, "dictus://open?source=keyboard&intent=pro")
+        XCTAssertEqual(url.absoluteString, "murmer://open?source=keyboard&intent=pro")
     }
 
     /// The scheme is public, so a screen request is only ours when we sent it — the
     /// same rule `KeyboardDictationURL` applies for the same reason.
     func testAUrlWithoutTheKeyboardSourceIsNotOurs() throws {
-        let url = try XCTUnwrap(URL(string: "dictus://open?intent=pro"))
+        let url = try XCTUnwrap(URL(string: "murmer://open?intent=pro"))
         XCTAssertNil(KeyboardOpenURL.intent(from: url))
     }
 
@@ -33,9 +33,9 @@ final class KeyboardOpenURLTests: XCTestCase {
     /// first frame of a dictation.
     func testDictationURLsAreNotScreenRequests() throws {
         for raw in [
-            "dictus://dictate?source=keyboard",
-            "dictus://dictate?source=keyboard&intent=prepare",
-            "dictus://stop"
+            "murmer://dictate?source=keyboard",
+            "murmer://dictate?source=keyboard&intent=prepare",
+            "murmer://stop"
         ] {
             let url = try XCTUnwrap(URL(string: raw))
             XCTAssertNil(KeyboardOpenURL.intent(from: url), raw)
@@ -54,7 +54,7 @@ final class KeyboardOpenURLTests: XCTestCase {
     func testTheVoiceNoteIntentTargetsTheVoiceNoteLink() throws {
         let id = try XCTUnwrap(UUID(uuidString: "6F1C8E2A-1B3D-4E5F-8A9B-0C1D2E3F4A5B"))
         let url = try XCTUnwrap(KeyboardOpenURL.url(intent: .voiceNote, voiceNoteID: id))
-        XCTAssertEqual(url.scheme, "dictus")
+        XCTAssertEqual(url.scheme, "murmer")
         XCTAssertEqual(url.host, VoiceNoteURL.host)
         // The app's existing router reads the same note out of it.
         XCTAssertEqual(VoiceNoteURL.target(of: url), .some(id))
@@ -70,14 +70,14 @@ final class KeyboardOpenURLTests: XCTestCase {
 
     /// `voiceNote` lives on its own host; an `open` URL naming it was not built here.
     func testTheVoiceNoteIntentIsNotAcceptedOnTheOpenHost() throws {
-        let url = try XCTUnwrap(URL(string: "dictus://open?source=keyboard&intent=voiceNote"))
+        let url = try XCTUnwrap(URL(string: "murmer://open?source=keyboard&intent=voiceNote"))
         XCTAssertNil(KeyboardOpenURL.intent(from: url))
     }
 
     /// An intent a future build sends and this one has never heard of reads as nil,
     /// which routes nowhere rather than routing wrongly.
     func testAnUnknownIntentIsRefusedRatherThanGuessed() throws {
-        let url = try XCTUnwrap(URL(string: "dictus://open?source=keyboard&intent=history"))
+        let url = try XCTUnwrap(URL(string: "murmer://open?source=keyboard&intent=history"))
         XCTAssertNil(KeyboardOpenURL.intent(from: url))
     }
 }

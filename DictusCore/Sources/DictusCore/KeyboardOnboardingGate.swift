@@ -37,7 +37,7 @@ public enum KeyboardOnboardingGate {
 
     /// DictusApp's bundle identifier, as host resolution reports it when the keyboard's
     /// host is a text field inside the app.
-    public static let dictusHostId = "com.pivi.dictus"
+    public static let dictusHostId = "au.milliard.murmer"
 
     /// The decision for one keyboard action.
     ///
@@ -52,7 +52,11 @@ public enum KeyboardOnboardingGate {
         appPhase: AppScenePhaseMarker
     ) -> Decision {
         if onboardingCompleted { return .onboardingComplete }
-        if hostId == dictusHostId { return .hostIsDictus }
+        // A prefix match too: a sideloading tool appends its team ID to the bundle
+        // identifier (`au.milliard.murmer.ABCDE12345`).
+        if let hostId, hostId == dictusHostId || hostId.hasPrefix(dictusHostId + ".") {
+            return .hostIsDictus
+        }
         if appPhase == .active { return .appActive }
         return .openOnboarding
     }
@@ -71,7 +75,7 @@ public enum KeyboardOnboardingGate {
         defaults.object(forKey: SharedKeys.hasCompletedOnboarding) as? Bool ?? false
     }
 
-    /// The screen a keyboard `dictus://open` request may ask for.
+    /// The screen a keyboard `murmer://open` request may ask for.
     ///
     /// Before onboarding is done, `.pro` becomes `.settings`, which has no route of its
     /// own: the app comes forward and onboarding stays on screen. Every other intent is
@@ -92,7 +96,7 @@ public enum KeyboardOnboardingGate {
         onboardingCompleted || appIsActive
     }
 
-    /// What DictusApp does with a `dictus://dictate` URL.
+    /// What DictusApp does with a `murmer://dictate` URL.
     public enum DictateURLRoute: Equatable, Sendable {
         /// The keyboard asks for a model warm-up only (#262): no recording.
         case prepare
@@ -102,7 +106,7 @@ public enum KeyboardOnboardingGate {
         case dictate
     }
 
-    /// The route for one `dictus://dictate` URL.
+    /// The route for one `murmer://dictate` URL.
     ///
     /// WHY `prepare` COMES FIRST (#868): it records nothing and has no model to fail on, so
     /// the #827 rule (no dictation, no error before onboarding) has nothing to refuse there.

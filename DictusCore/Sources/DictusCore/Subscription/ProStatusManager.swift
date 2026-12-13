@@ -398,18 +398,8 @@ public final class ProStatusManager: ObservableObject {
     nonisolated public static func entitlement(in defaults: UserDefaults,
                                                now: Date,
                                                trialsEnabled: Bool) -> Bool {
-        #if DEBUG
-        // Compiled out of Release entirely, along with the flag and its key. See
-        // `PremiumFlags.debugProEntitlementForced` for why it has to exist at all: #460
-        // hides the Smart Mode surface from everyone, the maintainer included, and the
-        // feature is still being built.
-        if PremiumFlags.debugProEntitlementForced { return true }
-        #endif
-        return ProEntitlement.isActive(
-            isPaid: isPaid(in: defaults),
-            trial: ProTrialState(record: ProTrialStore.mirroredRecord(in: defaults), now: now),
-            trialsEnabled: trialsEnabled
-        )
+        // Murmer fork: every Pro feature is always unlocked. No purchase, no trial.
+        true
     }
 
     /// The StoreKit half alone. Written only by `setProActive`.

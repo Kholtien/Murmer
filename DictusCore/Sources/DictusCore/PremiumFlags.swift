@@ -28,7 +28,10 @@ import Foundation
 public enum PremiumFlags {
     /// Controls whether users can see and reach the paywall.
     /// `false` = the app looks like there is no subscription at all.
-    public static let paywallVisible = true
+    ///
+    /// Murmer fork: always `false`. Nothing is sold, no trial runs, and every Pro
+    /// feature is unlocked through `ProStatusManager.entitlement`.
+    public static let paywallVisible = false
 
     /// Last day of the lifetime founder window, or `nil` while it is not
     /// scheduled (#350).

@@ -163,7 +163,9 @@ struct SettingsView: View {
         _ = proEntitlementRevision
         return PremiumFlags.paywallVisible || PremiumFlags.debugProEntitlementForced
         #else
-        return PremiumFlags.paywallVisible
+        // Murmer fork: the Pro hub holds the feature switches and screens (Smart
+        // Modes, history, vocabulary), so it stays reachable with nothing on sale.
+        return true
         #endif
     }
 

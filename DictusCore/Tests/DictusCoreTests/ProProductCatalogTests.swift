@@ -16,9 +16,9 @@ final class ProProductCatalogTests: XCTestCase {
 
     func testIdentifiersMatchTheAppStoreConnectDecision() {
         // Values from the product table in #215.
-        XCTAssertEqual(ProProductID.monthly, "solutions.pivi.dictus.pro.monthly")
-        XCTAssertEqual(ProProductID.yearly, "solutions.pivi.dictus.pro.yearly")
-        XCTAssertEqual(ProProductID.lifetime, "solutions.pivi.dictus.pro.lifetime2")
+        XCTAssertEqual(ProProductID.monthly, "au.milliard.murmer.pro.monthly")
+        XCTAssertEqual(ProProductID.yearly, "au.milliard.murmer.pro.yearly")
+        XCTAssertEqual(ProProductID.lifetime, "au.milliard.murmer.pro.lifetime2")
     }
 
     func testEveryIdentifierIsRequestedFromStoreKit() {

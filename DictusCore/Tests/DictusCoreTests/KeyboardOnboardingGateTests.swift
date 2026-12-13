@@ -75,7 +75,7 @@ final class KeyboardOnboardingGateTests: XCTestCase {
     }
 
     func testAKeyboardOrAppBundleIdIsNotTheDictusHost() {
-        for host in ["com.pivi.dictus.keyboard", "com.example.com.pivi.dictus", "com.pivi.dictusx"] {
+        for host in ["au.milliard.murmer.keyboard", "com.example.au.milliard.murmer", "au.milliard.murmerx"] {
             XCTAssertEqual(
                 KeyboardOnboardingGate.decide(onboardingCompleted: false, hostId: host, appPhase: .background),
                 .openOnboarding,

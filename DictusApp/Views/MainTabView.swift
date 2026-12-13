@@ -56,7 +56,7 @@ struct MainTabView: View {
     /// The paywall, opened from the keyboard (#404).
     ///
     /// WHY here and not in `SettingsView`, which owns the other two entry points: a
-    /// `dictus://open?intent=pro` URL is answered by whichever view is in the tree, and
+    /// `murmer://open?intent=pro` URL is answered by whichever view is in the tree, and
     /// `SettingsView` only is when the Settings tab is selected. `paywallCover` is
     /// documented as *"one way to open the paywall, shared by every entry point"*, and
     /// a cover presented here covers the tab bar as well, so which tab the user lands
@@ -348,7 +348,7 @@ struct MainTabView: View {
             }
 
             // The keyboard's Pro entries (#241's panel pill, #404's fan row). Until
-            // 2026-08-29 nothing routed on `dictus://open` at all, so both of them
+            // 2026-08-29 nothing routed on `murmer://open` at all, so both of them
             // brought the app forward on whatever screen it happened to be showing and
             // left the user to find the paywall — which empties a Pro row of its
             // purpose.

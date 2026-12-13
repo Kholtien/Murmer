@@ -1,3 +1,22 @@
+# Murmer
+
+Murmer is a fork of **[Dictus](https://github.com/getdictus/dictus-ios)**, the open-source iOS voice dictation keyboard by **PIVI Solutions**. All of the dictation engine, keyboard and app come from the Dictus project and its contributors; please go there to report issues, contribute or support their work. Dictus is released under the MIT licence, and its copyright notice and licence are kept unchanged in [`LICENSE`](LICENSE).
+
+## Building and installing
+
+`.github/workflows/build-ipa.yml` builds two IPAs on demand (Actions tab, Run workflow) or on a `v*` tag, and attaches them to the `latest` pre-release:
+
+- `Murmer.ipa`: the app with its keyboard, share and widget extensions.
+- `Murmer-lite.ipa`: the app and keyboard only, which uses 2 App IDs instead of 4 on a free Apple account.
+
+Install with SideStore or AltStore, or sign with your own developer account. Keyboards are app extensions, so container apps such as LiveContainer can't run them. In SideStore, choose **Keep** when asked about app extensions.
+
+Bundle IDs are `au.milliard.murmer` and its `.keyboard`, `.share` and `.widgets` children, the App Group is `group.au.milliard.murmer`, and the URL scheme is `murmer://`.
+
+The original Dictus README follows, unchanged.
+
+---
+
 <p align="center">
   <img src="assets/brand/appicon-light.svg" alt="Dictus" width="120" height="120" />
 </p>
