@@ -66,6 +66,7 @@ jobs:
       - name: Archive (unsigned, Release)
         run: |
           set -o pipefail
+          mkdir -p build
           xcodebuild archive \
             -project Dictus.xcodeproj \
             -scheme DictusApp \
