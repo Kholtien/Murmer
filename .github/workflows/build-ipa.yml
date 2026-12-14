@@ -11,12 +11,19 @@ name: Build IPA
 #   10 App IDs a week and every extension takes one, so this one costs 2, not 4.
 #   It loses the share sheet entry and the Live Activity.
 #
-# Run it from the Actions tab (Run workflow), or push a tag like v2.1.0-murmer.1.
+# It runs on every push to main (docs-only changes skipped), from the Actions
+# tab (Run workflow), or on a tag like v2.1.0-murmer.1.
 # Every run refreshes the "latest" pre-release; a tag also gets its own release.
 on:
   workflow_dispatch:
   push:
+    branches: [main]
     tags: ["v*"]
+    paths-ignore:
+      - "**.md"
+      - "docs/**"
+      - "claudedocs/**"
+      - "ReleaseNotes/**"
 
 permissions:
   contents: write
